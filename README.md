@@ -27,7 +27,7 @@ Both PDF's are attached
 
 ## What is the TRMS?
 
-The TRMS is a beam pivoted at its center with a main rotor at one end (controls **pitch**, ψ) and a tail rotor at the other (controls **yaw**, φ). A cable spring provides a passive restoring torque on the yaw axis. The system is nonlinear, strongly coupled, and open-loop unstable in pitch — making it an ideal testbed for control design.
+The TRMS is a beam pivoted at its center with a main rotor at one end (controls **pitch**, ψ) and a tail rotor at the other (controls **yaw**, φ). A cable spring provides a passive restoring torque on the yaw axis. The system is nonlinear, strongly coupled, and open-loop unstable in pitch making it an ideal testbed for control design.
 
 **Two control inputs:** main rotor voltage (u_m), tail rotor voltage (u_t)
 **Two controlled outputs:** pitch angle (ψ), yaw angle (φ)
@@ -52,9 +52,9 @@ The system was tested under step, ramp, parabolic, parameter-perturbed, and dist
 
 - **Pitch is open-loop unstable.** Under sustained excitation, ψ either diverges or oscillates poorly around a non-target offset.
 - **Yaw is marginally stable** thanks to the cable spring, but settles far from any commanded reference with large steady-state error.
-- **Strong cross-coupling** — exciting one rotor disturbs the other channel.
-- **No disturbance rejection** — a brief external torque leaves a permanent offset.
-- **Highly parameter-sensitive** — small changes in damping or inertia push the system into sustained oscillation or divergence.
+- **Strong cross-coupling**  exciting one rotor disturbs the other channel.
+- **No disturbance rejection**  a brief external torque leaves a permanent offset.
+- **Highly parameter-sensitive**  small changes in damping or inertia push the system into sustained oscillation or divergence.
 
 <img width="1428" height="805" alt="image" src="https://github.com/user-attachments/assets/8eb3861d-52a1-474a-a9df-00a360474d3e" />
 
@@ -74,12 +74,12 @@ The system was tested under step, ramp, parabolic, parameter-perturbed, and dist
 
 ### Design Approach
 
-Two independent PID controllers were designed — one for pitch, one for yaw — each operating around a carefully derived equilibrium point. The full control architecture combines:
+Two independent PID controllers were designed one for pitch, one for yaw each operating around a carefully derived equilibrium point. The full control architecture combines:
 
-1. **Equilibrium operating point** — exact motor speeds (ω_m₀ = 203.42 rad/s, ω_t₀ = 148.74 rad/s) at which the system is balanced
+1. **Equilibrium operating point** exact motor speeds (ω_m₀ = 203.42 rad/s, ω_t₀ = 148.74 rad/s) at which the system is balanced
 2. **PID controllers** with anti-windup back-calculation
 3. **Notch filter** at the pitch resonance (2.0475 rad/s) to allow higher proportional gains
-4. **Gravity feedforward** — dynamic bias voltages computed from the reference signal
+4. **Gravity feedforward** dynamic bias voltages computed from the reference signal
 5. **Cross-coupling feedforward** from pitch rate into the yaw loop
 6. **Reference saturation and rate limiting** to stay within the physical operating envelope
 
@@ -108,10 +108,10 @@ The full PID was built up term by term to show why each is needed:
 
 ### Key Engineering Decisions
 
-- **Notch filter** — without it, any K_p above 0.065 destabilizes the pitch loop at resonance. With it, K_p = 2.0 becomes stable (a 30× gain margin improvement).
-- **Anti-windup is mandatory before tuning** — otherwise saturated integrators mask the true closed-loop behavior.
-- **Fixed-step solver (ode4, Ts = 0.005 s)** — variable-step solvers interact badly with the continuous notch filter and produce artificial limit cycles.
-- **Initial conditions matter** — rounding motor speed equilibria to fewer than 8 significant figures causes divergence within seconds.
+- **Notch filter** without it, any K_p above 0.065 destabilizes the pitch loop at resonance. With it, K_p = 2.0 becomes stable (a 30× gain margin improvement).
+- **Anti-windup is mandatory before tuning** otherwise saturated integrators mask the true closed-loop behavior.
+- **Fixed-step solver (ode4, Ts = 0.005 s)** variable-step solvers interact badly with the continuous notch filter and produce artificial limit cycles.
+- **Initial conditions matter** rounding motor speed equilibria to fewer than 8 significant figures causes divergence within seconds.
 
 ---
 
@@ -119,7 +119,7 @@ The full PID was built up term by term to show why each is needed:
 
 ## Operating Envelope and Limitations
 
-- **Maximum stable pitch:** 0.50 rad (28.6°) — beyond this, the resonance frequency shifts away from the fixed notch and oscillations grow
+- **Maximum stable pitch:** 0.50 rad (28.6°) beyond this, the resonance frequency shifts away from the fixed notch and oscillations grow
 - **Thrust-limited pitch ceiling:** 0.6779 rad (38.84°) at 2.5 V supply
 - **Coupling asymmetry:** pitch motion disturbs yaw significantly; yaw barely disturbs pitch (intrinsic to the physical design)
 
