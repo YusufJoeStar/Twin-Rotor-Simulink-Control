@@ -56,7 +56,7 @@ The system was tested under step, ramp, parabolic, parameter-perturbed, and dist
 - **No disturbance rejection** — a brief external torque leaves a permanent offset.
 - **Highly parameter-sensitive** — small changes in damping or inertia push the system into sustained oscillation or divergence.
 
-<img width="775" height="432" alt="image" src="https://github.com/user-attachments/assets/29af23eb-2823-478f-84e8-98fa7838827b" />
+<img width="1428" height="805" alt="image" src="https://github.com/user-attachments/assets/8eb3861d-52a1-474a-a9df-00a360474d3e" />
 
 
 | Scenario | Pitch Behavior | Yaw Behavior |
