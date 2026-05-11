@@ -1,8 +1,9 @@
-# Twin Rotor MIMO System — Modeling, Simulation & PID Control
+# Twin Rotor MIMO System Modeling, Simulation & PID Control
 
-A classic control engineering project on the **Twin Rotor MIMO System (TRMS)** — a two-degree-of-freedom helicopter-like benchmark with strong nonlinear cross-coupling between pitch and yaw. The work covers full nonlinear modeling, open-loop characterization, and a complete PID control design with notch filtering, anti-windup, and gravity feedforward.
+A classic control engineering project on the **Twin Rotor MIMO System (TRMS)**  a two-degree-of-freedom helicopter-like benchmark with strong nonlinear cross-coupling between pitch and yaw. The work covers full nonlinear modeling, open-loop characterization, and a complete PID control design with notch filtering, anti-windup, and gravity feedforward.
 
-![TRMS Apparatus](images/trms_apparatus.png)
+<img width="707" height="591" alt="image" src="https://github.com/user-attachments/assets/ad7ed008-0b94-44b7-abfd-9dcc542d87aa" />
+
 
 ---
 
@@ -20,10 +21,7 @@ A classic control engineering project on the **Twin Rotor MIMO System (TRMS)** �
 
 ## Repository Contents
 
-- `docs/Milestone1_OpenLoop.pdf` — Equations of motion and open-loop analysis
-- `docs/Milestone2_Control.pdf` — Full system implementation and PID design
-- `matlab/` — Simulink models and MATLAB scripts
-- `images/` — Plots, diagrams, and screenshots
+Both PDF's are attached
 
 ---
 
@@ -58,7 +56,8 @@ The system was tested under step, ramp, parabolic, parameter-perturbed, and dist
 - **No disturbance rejection** — a brief external torque leaves a permanent offset.
 - **Highly parameter-sensitive** — small changes in damping or inertia push the system into sustained oscillation or divergence.
 
-![Open-loop step response](images/openloop_step.png)
+<img width="775" height="432" alt="image" src="https://github.com/user-attachments/assets/29af23eb-2823-478f-84e8-98fa7838827b" />
+
 
 | Scenario | Pitch Behavior | Yaw Behavior |
 |----------|---------------|--------------|
@@ -84,7 +83,9 @@ Two independent PID controllers were designed — one for pitch, one for yaw —
 5. **Cross-coupling feedforward** from pitch rate into the yaw loop
 6. **Reference saturation and rate limiting** to stay within the physical operating envelope
 
-![Simulink model](images/simulink_model.png)
+<img width="1869" height="670" alt="image" src="https://github.com/user-attachments/assets/9dc243dd-3dca-4615-b8c0-4c193c95b124" />
+<img width="1102" height="721" alt="image" src="https://github.com/user-attachments/assets/9fe79a6f-084d-4d71-93b2-2c5ef5fddca1" />
+
 
 ### Controller Tuning Progression
 
@@ -97,7 +98,8 @@ The full PID was built up term by term to show why each is needed:
 | **PD** | Damped but persistent steady-state error | Persistent offset |
 | **Full PID** | 4.8% overshoot, settles in 26 s | 3.4% overshoot, settles in 3.5 s |
 
-![PID step response comparison](images/pid_progression.png)
+<img width="1290" height="660" alt="image" src="https://github.com/user-attachments/assets/1a2ad74a-2a21-431e-b2ed-685a07e97050" />
+
 
 ### Final PID Gains
 
@@ -113,22 +115,7 @@ The full PID was built up term by term to show why each is needed:
 
 ---
 
-## Experimental Results
 
-Four step tests plus a disturbance rejection test were run on the closed-loop system:
-
-| Test | Reference | Pitch Settling | Yaw Settling | Pitch Overshoot |
-|------|-----------|---------------|--------------|-----------------|
-| 1. Pitch step 10° | ψ = 0.175 rad | 15.3 s | 23.6 s | 1.5% |
-| 2. Yaw step | φ = −0.2602 rad | — | 24.3 s | 0.25% |
-| 3. Dual-axis step | both | 22.1 s | 28.6 s | 3.6% |
-| 4. Pitch step 28.6° | ψ = 0.50 rad | 34.2 s | 32.5 s | 3.6% |
-
-![Disturbance rejection](images/disturbance_test.png)
-
-The disturbance test (0.1 rad pitch pulse at t = 40 s) showed the controller fully recovers to the reference after the disturbance is removed — a clear improvement over the open-loop case which retains a permanent offset.
-
----
 
 ## Operating Envelope and Limitations
 
