@@ -143,4 +143,4 @@ The full PID was built up term by term to show why each is needed:
 
 ## References
 
-The full mathematical derivation, parameter tables, debugging log, and figures are in the two milestone reports in the `docs/` folder.
+The full mathematical derivation, parameter tables, debugging log, and figures are in the two milestone reports.
