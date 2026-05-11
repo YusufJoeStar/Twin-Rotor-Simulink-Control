@@ -34,7 +34,7 @@ The TRMS is a beam pivoted at its center with a main rotor at one end (controls 
 
 ---
 
-## Milestone 1 — Open-Loop Behavior
+## Milestone 1  Open-Loop Behavior
 
 ### The Model
 
@@ -70,7 +70,7 @@ The system was tested under step, ramp, parabolic, parameter-perturbed, and dist
 
 ---
 
-## Milestone 2 — Closed-Loop PID Control
+## Milestone 2  Closed-Loop PID Control
 
 ### Design Approach
 
